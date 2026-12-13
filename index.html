@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRODORI A2 Shokyuu 2 - Latihan Soal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --pastel-blue: #e0f2fe;
+            --pastel-blue-border: #bae6fd;
+            --pastel-blue-text: #0369a1;
+            --pastel-green: #dcfce7;
+            --pastel-green-border: #bbf7d0;
+            --pastel-green-text: #15803d;
+            --pastel-red: #fee2e2;
+            --pastel-red-border: #fecaca;
+            --pastel-red-text: #b91c1c;
+            --pastel-yellow: #fef9c3;
+            --pastel-yellow-border: #fef08a;
+            --pastel-purple: #f3e8ff;
+            --accent-primary: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .jp-text {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.25rem;
+            flex: 1;
+        }
+
+        /* Views Management */
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+
+        /* Header & Main Menu */
+        .main-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem 1rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .main-title {
+            text-align: center;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .irodori-colorful {
+            display: block;
+            font-size: clamp(2.5rem, 6vw, 3.75rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.35rem;
+        }
+
+        .irodori-colorful span:nth-child(1) { color: #ef4444; } /* I - Merah */
+        .irodori-colorful span:nth-child(2) { color: #f97316; } /* R - Oranye */
+        .irodori-colorful span:nth-child(3) { color: #eab308; } /* O - Kuning */
+        .irodori-colorful span:nth-child(4) { color: #22c55e; } /* D - Hijau */
+        .irodori-colorful span:nth-child(5) { color: #06b6d4; } /* O - Cyan */
+        .irodori-colorful span:nth-child(6) { color: #3b82f6; } /* R - Biru */
+        .irodori-colorful span:nth-child(7) { color: #a855f7; } /* I - Ungu */
+
+        .subtitle-level {
+            display: block;
+            font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chapter-section-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .chapter-section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .chapter-section-header p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--pastel-blue-text);
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        /* Chapter Grid */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .chapter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--pastel-blue-border);
+            background-color: #fafdff;
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            background: var(--pastel-blue);
+            color: var(--pastel-blue-text);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .chapter-title-jp {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .chapter-title-id {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Quiz View */
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn-back {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+        }
+
+        .quiz-chapter-info {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .progress-pill {
+            background: var(--pastel-purple);
+            color: #6b21a8;
+            font-weight: 700;
+            font-size: 0.875rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+        }
+
+        .question-category {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--pastel-blue-text);
+            background: var(--pastel-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-main);
+            border: 2px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent-primary);
+            background: #f0f7ff;
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent-primary);
+            background: var(--pastel-blue);
+            font-weight: 600;
+        }
+
+        .option-btn.correct {
+            border-color: #22c55e;
+            background: var(--pastel-green);
+            color: var(--pastel-green-text);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            border-color: #ef4444;
+            background: var(--pastel-red);
+            color: var(--pastel-red-text);
+            font-weight: 600;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .explanation-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 14px;
+            background: var(--pastel-yellow);
+            border: 1px solid var(--pastel-yellow-border);
+            color: #854d0e;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .explanation-box.visible {
+            display: block;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Result & Review View */
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--pastel-blue);
+            border: 6px solid var(--pastel-blue-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .score-number {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--pastel-blue-text);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .review-section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .review-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .review-item.is-correct {
+            border-left: 5px solid #22c55e;
+        }
+
+        .review-item.is-wrong {
+            border-left: 5px solid #ef4444;
+        }
+
+        .review-status {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-status.correct {
+            background: var(--pastel-green);
+            color: var(--pastel-green-text);
+        }
+
+        .review-status.wrong {
+            background: var(--pastel-red);
+            color: var(--pastel-red-text);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            .question-card {
+                padding: 1.25rem;
+            }
+            .quiz-footer {
+                flex-direction: column-reverse;
+            }
+            .quiz-footer button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- VIEW 1: MAIN MENU -->
+    <div id="menu-view" class="view-section active">
+        <header class="main-header">
+            <h1 class="main-title">
+                <span class="irodori-colorful" aria-label="IRODORI"><span>I</span><span>R</span><span>O</span><span>D</span><span>O</span><span>R</span><span>I</span></span>
+                <span class="subtitle-level">A2 Shokyuu 2</span>
+            </h1>
+        </header>
+
+        <section>
+            <div class="chapter-section-header">
+                <h2>Bab 1 - 18</h2>
+                <p>がんばってください</p>
+            </div>
+            <div id="chapter-grid" class="chapter-grid"></div>
+        </section>
+    </div>
+
+    <!-- VIEW 2: QUIZ VIEW -->
+    <div id="quiz-view" class="view-section">
+        <div class="quiz-top-bar">
+            <button class="btn-back" onclick="showMenu()">← Daftar Bab</button>
+            <div id="quiz-chapter-title" class="quiz-chapter-info">Bab 1</div>
+            <div id="quiz-progress" class="progress-pill">Soal 1 / 10</div>
+        </div>
+
+        <div class="question-card">
+            <div id="question-category" class="question-category">Kosakata & Tata Bahasa</div>
+            <div id="question-text" class="question-text jp-text">Memuat soal...</div>
+            <div id="options-list" class="options-list"></div>
+            <div id="explanation-box" class="explanation-box"></div>
+        </div>
+
+        <div class="quiz-footer">
+            <button id="btn-prev" class="btn-back" onclick="prevQuestion()">← Sebelumnya</button>
+            <button id="btn-next" class="btn-primary" onclick="nextQuestion()" disabled>Selanjutnya →</button>
+        </div>
+    </div>
+
+    <!-- VIEW 3: RESULT & REVIEW VIEW -->
+    <div id="result-view" class="view-section">
+        <div class="result-card">
+            <div class="score-circle">
+                <div id="score-value" class="score-number">0</div>
+                <div class="score-label">SKOR AKHIR</div>
+            </div>
+            <h2 id="result-title">Latihan Selesai!</h2>
+            <p id="result-summary" style="color: var(--text-secondary); margin-top: 0.5rem;">Anda menjawab benar X dari Y soal.</p>
+            <div class="result-actions">
+                <button class="btn-back" onclick="showMenu()">Kembali ke Menu Utama</button>
+                <button class="btn-primary" onclick="retryChapter()">Ulangi Bab Ini</button>
+            </div>
+        </div>
+
+        <h3 class="review-section-title">Pembahasan Jawaban</h3>
+        <div id="review-list"></div>
+    </div>
+</div>
+
+<script>
+    // Data Bab 1 - 18 Irodori A2 Shokyuu 2 (Bahasa Jepang untuk Kehidupan di Jepang)
+    const chaptersData = [
+        {
+            id: 1,
+            titleJp: "第1課：新しい友達",
+            titleId: "Teman Baru (Memperkenalkan diri & hobi)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "わたしの しゅみは りょこうを することです。特に（　　）に 行くのが 好きです。",
+                    options: ["おんせん", "びょういん", "くやくしょ", "ぎんこう"],
+                    ans: 0,
+                    exp: "おんせん (onsen) berarti pemandian air panas, cocok dengan konteks hobi jalan-jalan (りょこう)."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "休みの日は いつも 音楽を（　　）り、本を 読んだり します。",
+                    options: ["きく", "きいて", "きいた", "きき"],
+                    ans: 2,
+                    exp: "Pola ～たり～たりします menggunakan bentuk lampau (bentuk-た). Bentuk-た dari きく adalah きいた."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji yang digarisbawahi: 「<u>週末</u>は よく 映画を 見ます。」",
+                    options: ["しゅうまつ", "しゅうまつう", "しゅまつ", "しゅうまち"],
+                    ans: 0,
+                    exp: "週末 dibaca しゅうまつ (shuumatsu) yang artinya akhir pekan."
+                },
+                {
+                    cat: "Ungkapan",
+                    q: "A: 「ギターが 弾けるんですね。すごいですね。」\nB: 「いいえ、（　　）。まだまだです。」",
+                    options: ["そんなことないです", "そうですね", "おねがいします", "どういたしまして"],
+                    ans: 0,
+                    exp: "そんなことないです (Tidak juga / Tidak sehebat itu) digunakan untuk merendah saat dipuji."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "日本に（　　）から、もう 半年 に なります。",
+                    options: ["くる", "きて", "きた", "こない"],
+                    ans: 1,
+                    exp: "Pola ～てから berarti 'sejak melakukan ~'. Bentuk-て dari くる adalah きて."
+                }
+            ]
+        },
+        {
+            id: 2,
+            titleJp: "第2課：店で食べる",
+            titleId: "Makan di Restoran (Memesan makanan & pantangan)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "すみません、ぶたにくが 食べられないので、これを（　　）ください。",
+                    options: ["ぬいて", "いれて", "かけて", "つけて"],
+                    ans: 0,
+                    exp: "ぬく (抜く) berarti menghilangkan/mengeluarkan bahan makanan tertentu dari pesanan."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "この 料理は とても（　　）そうです。",
+                    options: ["おいしい", "おいしく", "おいし", "おいしくて"],
+                    ans: 2,
+                    exp: "Kata sifat-い + そうです (terlihat ~): akhiran い dihilangkan menjadi おいしそうです."
+                },
+                {
+                    cat: "Ungkapan",
+                    q: "Pelayan restoran: 「ご注文は お決まりですか。」\nPelanggan: 「はい、カレーを（　　）。」",
+                    options: ["おねがいします", "いただきます", "ごちそうさまでした", "いらっしゃいませ"],
+                    ans: 0,
+                    exp: "Saat memesan makanan kepada pelayan, gunakan ～をおねがいします."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>注文</u>を お願いします。」",
+                    options: ["ちゅうもん", "ちゅもん", "ちょうもん", "じゅうもん"],
+                    ans: 0,
+                    exp: "注文 dibaca ちゅうもん (chuumon) yang berarti pesanan."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "アレルギーが（　　）ので、えびは 食べられません。",
+                    options: ["ある", "いる", "する", "なる"],
+                    ans: 0,
+                    exp: "Untuk menyatakan memiliki alergi digunakan kata kerja ある (アレルギーがある)."
+                }
+            ]
+        },
+        {
+            id: 3,
+            titleJp: "第3課：沖縄旅行",
+            titleId: "Wisata Okinawa (Rencana wisata & saran)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "沖縄へ 行ったら、きれいな 海で（　　）たいです。",
+                    options: ["およぎ", "およぐ", "およいで", "およいだ"],
+                    ans: 0,
+                    exp: "Bentuk ます (tanpa ます) + たいです menyatakan keinginan. およぎます -> およぎたいです."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "来月、北海道へ（　　）と 思っています。",
+                    options: ["行く", "行こう", "行って", "行った"],
+                    ans: 1,
+                    exp: "Bentuk ajakan (意向形) + と思っています menyatakan rencana atau maksud yang sudah dipikirkan."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "おみやげに 沖縄の（　　）を 買いました。",
+                    options: ["めいぶつ", "けしき", "よやく", "きっぷ"],
+                    ans: 0,
+                    exp: "めいぶつ (名物) berarti produk/makanan khas daerah tersebut."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "時間が あったら、しゅりじょうも（　　）ほうがいいですよ。",
+                    options: ["見る", "見て", "見た", "見ない"],
+                    ans: 2,
+                    exp: "Pola saran ～たほうがいいです menggunakan kata kerja bentuk lampau (bentuk-た)."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「ホテルを <u>予約</u>しました。」",
+                    options: ["よやく", "ようやく", "よえき", "ようやく"],
+                    ans: 0,
+                    exp: "予約 dibaca よやく (yoyaku) yang berarti reservasi / pemesanan."
+                }
+            ]
+        },
+        {
+            id: 4,
+            titleJp: "第4課：日本祭り",
+            titleId: "Festival Jepang (Acara & jadwal kegiatan)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "お祭りの <u>かいじょう</u>は 駅の 前の 広場です。",
+                    options: ["会場", "会社", "会議", "会話"],
+                    ans: 0,
+                    exp: "かいじょう ditulis dengan Kanji 会場 yang berarti tempat acara/lokasi."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "雨が（　　）、お祭りは 中止に なります。",
+                    options: ["降ったら", "降ると", "降れば", "降って"],
+                    ans: 0,
+                    exp: "Pola pengandaian ～たら digunakan untuk kondisi tertentu (Kalau hujan turun, festival dibatalkan)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "日本の 伝統的な 服である（　　）を 着て 写真を 撮りました。",
+                    options: ["ゆかた", "スーツ", "コート", "セーター"],
+                    ans: 0,
+                    exp: "ゆかた (浴衣) adalah pakaian tradisional Jepang berbahan katun yang sering dipakai saat festival."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "ボランティアの スタッフを（　　）います。",
+                    options: ["ぼしゅうして", "さんかして", "よやくして", "あんないして"],
+                    ans: 0,
+                    exp: "ぼしゅうする (募集する) berarti merekrut / mencari peserta atau sukarelawan."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「ダンスに <u>参加</u>します。」",
+                    options: ["さんか", "さんかし", "しんか", "せんか"],
+                    ans: 0,
+                    exp: "参加 dibaca さんか (sanka) yang berarti berpartisipasi."
+                }
+            ]
+        },
+        {
+            id: 5,
+            titleJp: "第5課：特別な日",
+            titleId: "Hari Spesial (Perayaan tahun baru & hari raya)",
+            questions: [
+                {
+                    cat: "Budaya & Kosakata",
+                    q: "日本の お正月に 食べる 特別な 料理は（　　）です。",
+                    options: ["おせちりょうり", "お好み焼き", "たこ焼き", "てんぷら"],
+                    ans: 0,
+                    exp: "おせちりょうり adalah hidangan khusus tahun baru di Jepang."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "お正月は 家族みんなで（　　）過ごします。",
+                    options: ["にぎやかに", "にぎやかな", "にぎやかだ", "にぎやかで"],
+                    ans: 0,
+                    exp: "Kata sifat-な + に mengubah kata sifat menjadi kata keterangan yang menerangkan kata kerja 過ごします."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "大みそかの 夜に（　　）を 食べます。",
+                    options: ["年越しそば", "おぞうに", "おもち", "すし"],
+                    ans: 0,
+                    exp: "年越しそば (toshikoshi soba) dimakan pada malam pergantian tahun (大みそか)."
+                },
+                {
+                    cat: "Ungkapan",
+                    q: "Salam yang diucapkan setelah tahun baru tiba adalah:",
+                    options: ["あけましておめでとうございます", "よいお年を", "おつかれさまでした", "おじゃまします"],
+                    ans: 0,
+                    exp: "あけましておめでとうございます diucapkan setelah memasuki tahun baru."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>家族</u>と 電話で 話します。」",
+                    options: ["かぞく", "かそく", "いえぞく", "かのく"],
+                    ans: 0,
+                    exp: "家族 dibaca かぞく (kazoku) yang berarti keluarga."
+                }
+            ]
+        },
+        {
+            id: 6,
+            titleJp: "第6課：ネットショッピング",
+            titleId: "Belanja Online (Membandingkan & ulasan produk)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "この パソコンは 軽くて、（　　）やすいです。",
+                    options: ["使い", "使う", "使って", "使った"],
+                    ans: 0,
+                    exp: "Kata kerja bentuk-ます (tanpa ます) + やすい berarti 'mudah dilakukan'. 使いやすい = mudah digunakan."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "インターネットで 買う 前に、ほかの 人の（　　）を 読みます。",
+                    options: ["レビュー", "サイズ", "ポイント", "レシート"],
+                    ans: 0,
+                    exp: "レビュー (review) berarti ulasan dari pembeli lain."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "A社と B社と どちらの ほうが（　　）ですか。",
+                    options: ["安い", "安く", "安くて", "安かった"],
+                    ans: 0,
+                    exp: "Dalam kalimat tanya perbandingan ～と～とどちらのほうが + Kata Sifat, gunakan bentuk kamus (安い)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "5,000円 以上 買うと、（　　）が 無料に なります。",
+                    options: ["そうりょう", "ねだん", "ぜいきん", "おつり"],
+                    ans: 0,
+                    exp: "そうりょう (送料) berarti ongkos kirim. そうりょうむりょう = gratis ongkir."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「この かばんは とても <u>便利</u>です。」",
+                    options: ["べんり", "へんり", "べんりい", "びんり"],
+                    ans: 0,
+                    exp: "便利 dibaca べんり (benri) yang berarti praktis."
+                }
+            ]
+        },
+        {
+            id: 7,
+            titleJp: "第7課：歴史と文化の町",
+            titleId: "Kota Sejarah & Budaya (Petunjuk arah & aturan)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "この お寺の 中では、写真を（　　）はいけません。",
+                    options: ["撮って", "撮る", "撮らない", "撮った"],
+                    ans: 0,
+                    exp: "Pola larangan ～てはいけません menggunakan bentuk-て. 撮ります -> 撮ってはいけません."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "靴を（　　）から、お寺に 上がって ください。",
+                    options: ["ぬいで", "はいて", "きて", "かぶって"],
+                    ans: 0,
+                    exp: "ぬぐ (脱ぐ) berarti melepas sepatu/pakaian."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "この 橋を（　　）と、右に 神社が あります。",
+                    options: ["わたる", "わたり", "わたって", "わたった"],
+                    ans: 0,
+                    exp: "Bentuk kamus + と digunakan untuk menunjukkan arah/hasil alami (Kalau menyeberangi jembatan ini, di kanan ada kuil)."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>信号</u>を 右に 曲がって ください。」",
+                    options: ["しんごう", "しんこう", "じんごう", "しんご"],
+                    ans: 0,
+                    exp: "信号 dibaca しんごう (shingou) yang berarti lampu lalu lintas."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "ここは 昔、お殿様が 住んでいた（　　）です。",
+                    options: ["おしろ", "こうえん", "びじゅつかん", "としょかん"],
+                    ans: 0,
+                    exp: "おしろ (お城) berarti istana / kastil Jepang."
+                }
+            ]
+        },
+        {
+            id: 8,
+            titleJp: "第8課：せいかつとエコ",
+            titleId: "Kehidupan & Ramah Lingkungan (Daur ulang & hemat)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "ペットボトルは ラベルと キャップを（　　）から 捨てます。",
+                    options: ["はがして", "あらって", "つぶして", "わけて"],
+                    ans: 0,
+                    exp: "はがす berarti melepas/mengelupas label pada botol plastik sebelum dibuang."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "部屋を 出る ときは、電気を（　　）ように して います。",
+                    options: ["消す", "消して", "消した", "消さない"],
+                    ans: 0,
+                    exp: "Bentuk kamus + ようにしています menyatakan kebiasaan atau usaha yang rutin dilakukan."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "スーパーへ 行く ときは、いつも（　　）を 持って 行きます。",
+                    options: ["マイバッグ", "レジぶくろ", "ダンボール", "ごみぶくろ"],
+                    ans: 0,
+                    exp: "マイバッグ (my bag / tas belanja sendiri) dibawa untuk mengurangi kantong plastik."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「ごみを <u>分別</u>します。」",
+                    options: ["ぶんべつ", "ふんべつ", "ぶんぺつ", "わけべつ"],
+                    ans: 0,
+                    exp: "分別 dibaca ぶんべつ (bunbetsu) yang berarti pemilahan sampah."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "まだ 使える ものは 捨てないで、（　　）に 出します。",
+                    options: ["リサイクル", "クリーニング", "プレゼント", "キャンセル"],
+                    ans: 0,
+                    exp: "リサイクル (recycle) berarti daur ulang."
+                }
+            ]
+        },
+        {
+            id: 9,
+            titleJp: "第9課：人生",
+            titleId: "Perjalanan Hidup (Biografi & pengalaman hidup)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "子どもの（　　）、よく 川で 遊びました。",
+                    options: ["とき", "あと", "まえ", "あいだ"],
+                    ans: 0,
+                    exp: "Kata benda + のとき berarti 'pada waktu / ketika ~'. 子どものとき = ketika masih anak-anak."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "大学を（　　）から、日本の 会社で 働き始めました。",
+                    options: ["卒業して", "卒業する", "卒業した", "卒業しない"],
+                    ans: 0,
+                    exp: "～てから menyatakan urutan kejadian (Setelah lulus universitas, mulai bekerja)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "25歳の とき、今の 夫と（　　）しました。",
+                    options: ["けっこん", "にゅうがく", "そつぎょう", "てんきん"],
+                    ans: 0,
+                    exp: "けっこん (結婚) berarti menikah."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「1995年に <u>生まれ</u>ました。」",
+                    options: ["うまれ", "いきれ", "なまれ", "せまれ"],
+                    ans: 0,
+                    exp: "生まれました dibaca うまれました (umaremashita) yang berarti lahir."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "日本へ 来る（　　）、日本語を 2年間 勉強しました。",
+                    options: ["まえに", "あとで", "ときに", "ながら"],
+                    ans: 0,
+                    exp: "Bentuk kamus + まえに berarti 'sebelum melakukan ~'."
+                }
+            ]
+        },
+        {
+            id: 10,
+            titleJp: "第10課：職場の日本語",
+            titleId: "Bahasa Jepang di Tempat Kerja (Komunikasi kerja)",
+            questions: [
+                {
+                    cat: "Ungkapan Kerja",
+                    q: "Saat pulang kerja lebih dulu daripada rekan kerja, Anda mengucapkan:",
+                    options: ["お先に失礼します", "お疲れ様でした", "よろしくお願いします", "かしこまりました"],
+                    ans: 0,
+                    exp: "お先に失礼します (Permisi pulang duluan) adalah etika standar di tempat kerja Jepang."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "すみません、この 漢字の 読み方を（　　）いただけませんか。",
+                    options: ["教えて", "教える", "教えた", "教え"],
+                    ans: 0,
+                    exp: "～ていただけませんか adalah bentuk permohonan yang sangat sopan."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "コピー機の（　　）が なくなったので、新しいのを 入れます。",
+                    options: ["ようし", "インク", "でんげん", "ボタン"],
+                    ans: 0,
+                    exp: "ようし (用紙) berarti kertas cetak/fotokopi."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「部長に <u>報告</u>します。」",
+                    options: ["ほうこく", "ほうごく", "ぼうこく", "ほこく"],
+                    ans: 0,
+                    exp: "報告 dibaca ほうこく (houkoku) yang berarti melapor."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "A: 「この 書類、コピーして おきましょうか。」\nB: 「はい、おねがい（　　）。」",
+                    options: ["します", "でした", "ください", "なります"],
+                    ans: 0,
+                    exp: "おねがいします digunakan untuk menerima tawaran bantuan dengan sopan."
+                }
+            ]
+        },
+        {
+            id: 11,
+            titleJp: "第11課：健康な生活",
+            titleId: "Hidup Sehat (Keluhan sakit & menjaga kesehatan)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "きのうから 頭が 痛くて、（　　）が あります。",
+                    options: ["ねつ", "せき", "のど", "くすり"],
+                    ans: 0,
+                    exp: "ねつがある (熱がある) berarti demam."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "かぜを ひいた ときは、無理を（　　）ほうがいいです。",
+                    options: ["しない", "した", "する", "して"],
+                    ans: 0,
+                    exp: "Bentuk-ない + ほうがいいです berarti 'sebaiknya tidak ~' (Sebaiknya tidak memaksakan diri)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "食後に この（　　）を 飲んで ください。",
+                    options: ["くすり", "ちゅうしゃ", "たいおんけい", "マスク"],
+                    ans: 0,
+                    exp: "くすり (薬) berarti obat. 食後に薬を飲む = minum obat setelah makan."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>病院</u>へ 行って 診察を 受けます。」",
+                    options: ["びょういん", "びょいん", "ひょういん", "びょうえん"],
+                    ans: 0,
+                    exp: "病院 dibaca びょういん (byouin) yang berarti rumah sakit."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "最近、運動（　　）なので、毎日 歩く ように しています。",
+                    options: ["ぶそく", "ふそく", "じゅうぶん", "けんこう"],
+                    ans: 0,
+                    exp: "うんどうぶそく (運動不足) berarti kurang olahraga."
+                }
+            ]
+        },
+        {
+            id: 12,
+            titleJp: "第12課：暮らしのトラブル",
+            titleId: "Masalah Kehidupan Sehari-hari (Kerusakan & kehilangan)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "エアコンの 調子が おかしいです。スイッチを 入れても、（　　）。",
+                    options: ["動きません", "動きます", "動きました", "動かないで"],
+                    ans: 0,
+                    exp: "Pola ～ても (meskipun ~) diikuti hasil yang berlawanan (Meskipun dinyalakan, tidak bergerak/berfungsi)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "電車の中に かばんを（　　）しまいました。",
+                    options: ["忘れて", "落として", "壊して", "なくして"],
+                    ans: 0,
+                    exp: "わすれる (忘れる) digunakan untuk barang yang tertinggal di suatu tempat."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "部屋の かぎを（　　）しまいました。",
+                    options: ["なくして", "なくす", "なくした", "なくさない"],
+                    ans: 0,
+                    exp: "Bentuk-て + しまいました menyatakan penyesalan atau ketidaksengajaan (Terlanjur menghilangkan kunci)."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「水道が <u>故障</u>しました。」",
+                    options: ["こしょう", "こしょ", "ごしょう", "くしょう"],
+                    ans: 0,
+                    exp: "故障 dibaca こしょう (koshou) yang berarti rusak / macet."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "落とし物を したときは、駅の（　　）に 聞きます。",
+                    options: ["えきいん", "てんいん", "けいさつかん", "うんてんしゅ"],
+                    ans: 0,
+                    exp: "えきいん (駅員) berarti petugas stasiun."
+                }
+            ]
+        },
+        {
+            id: 13,
+            titleJp: "第13課：日本での生活",
+            titleId: "Kehidupan di Jepang (Mencari tempat tinggal & aturan)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "駅から 近くて、（　　）が 安い アパートを 探しています。",
+                    options: ["やちん", "しききん", "れいきん", "すいどうだい"],
+                    ans: 0,
+                    exp: "やちん (家賃) berarti uang sewa bulanan tempat tinggal."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "この マンションは ペットを（　　）も いいですか。",
+                    options: ["飼って", "飼う", "飼った", "飼わない"],
+                    ans: 0,
+                    exp: "Pola izin ～てもいいですか menggunakan bentuk-て. 飼います -> 飼ってもいいですか."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "アパートを 借りる ときは、（　　）に 行って 相談します。",
+                    options: ["ふどうさんや", "くやくしょ", "ゆうびんきょく", "こうばん"],
+                    ans: 0,
+                    exp: "ふどうさんや (不動産屋) adalah agen properti tempat mencari sewa apartemen."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「来月、新しい 部屋に <u>引っ越し</u>ます。」",
+                    options: ["ひっこし", "ひきこし", "いっこし", "ひっこ"],
+                    ans: 0,
+                    exp: "引っ越します dibaca ひっこします (hikkoshimasu) yang berarti pindah rumah."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "夜 遅くに 大きな 音を（　　）ないで ください。",
+                    options: ["出さ", "出し", "出す", "出して"],
+                    ans: 0,
+                    exp: "Bentuk-ない + でください berarti larangan sopan (Tolong jangan mengeluarkan suara keras)."
+                }
+            ]
+        },
+        {
+            id: 14,
+            titleJp: "第14課：仕事とキャリア",
+            titleId: "Pekerjaan & Karier (Wawancara & keahlian)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "会社に 応募する ために、（　　）を 書きます。",
+                    options: ["りれきしょ", "あんないしょ", "せつめいしょ", "ちゅうもんしょ"],
+                    ans: 0,
+                    exp: "りれきしょ (履歴書) berarti daftar riwayat hidup (CV)."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "英語と 日本語を（　　）ことが できます。",
+                    options: ["話す", "話し", "話して", "話した"],
+                    ans: 0,
+                    exp: "Bentuk kamus + ことができます menyatakan kemampuan (Bisa berbicara bahasa Inggris dan Jepang)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "パソコンの（　　）を 持って いるので、仕事で 役に立ちます。",
+                    options: ["しかく", "けいけん", "きゅうりょう", "ざんぎょう"],
+                    ans: 0,
+                    exp: "しかく (資格) berarti sertifikasi / kualifikasi keahlian."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「来週、会社の <u>面接</u>が あります。」",
+                    options: ["めんせつ", "めんぜつ", "まんせつ", "めいせつ"],
+                    ans: 0,
+                    exp: "面接 dibaca めんせつ (mensetsu) yang berarti wawancara."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "将来は 自分の 店を（　　）たいと 思っています。",
+                    options: ["開き", "開く", "開いて", "開いた"],
+                    ans: 0,
+                    exp: "Bentuk-ます (tanpa ます) + たいと思っています menyatakan impian/keinginan masa depan."
+                }
+            ]
+        },
+        {
+            id: 15,
+            titleJp: "第15課：自然災害",
+            titleId: "Bencana Alam (Gempa bumi & kesiapsiagaan)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "大きな（　　）が 来たら、まず 机の 下に 隠れて ください。",
+                    options: ["じしん", "たいふう", "つなみ", "かじ"],
+                    ans: 0,
+                    exp: "じしん (地震) berarti gempa bumi."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "災害の ために、水や 食べ物を 準備して（　　）ます。",
+                    options: ["おき", "あり", "いき", "き"],
+                    ans: 0,
+                    exp: "～ておきます menyatakan melakukan persiapan terlebih dahulu sebelum sesuatu terjadi."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "危ない ときは、近くの 小学校などの（　　）へ 逃げます。",
+                    options: ["ひなんじょ", "びょういん", "えき", "こうばん"],
+                    ans: 0,
+                    exp: "ひなんじょ (避難所) berarti tempat pengungsian / evakuasi."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>台風</u>が 近づいて います。」",
+                    options: ["たいふう", "だいふう", "たいぷう", "だいぷう"],
+                    ans: 0,
+                    exp: "台風 dibaca たいふう (taifuu) yang berarti angin topan."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "停電した ときのために、（　　）を 用意して おきます。",
+                    options: ["かいちゅうでんとう", "せんたくき", "れいぞうこ", "そうじき"],
+                    ans: 0,
+                    exp: "かいちゅうでんとう (懐中電灯) berarti lampu senter untuk antisipasi mati lampu (停電)."
+                }
+            ]
+        },
+        {
+            id: 16,
+            titleJp: "第16課：ニュースと社会",
+            titleId: "Berita & Masyarakat (Membaca berita & pendapat)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "天気予報に（　　）、明日は 雨が 降る そうです。",
+                    options: ["よると", "つくと", "すると", "なると"],
+                    ans: 0,
+                    exp: "Pola ～によると、～そうです berarti 'Menurut ~, katanya ~' (Sumber informasi)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "この 町は 外国人の 住民が（　　）います。",
+                    options: ["ふえて", "へって", "かわって", "おわって"],
+                    ans: 0,
+                    exp: "ふえる (増える) berarti bertambah / meningkat."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "日本の 生活は 便利だと（　　）ます。",
+                    options: ["思い", "言い", "聞き", "知り"],
+                    ans: 0,
+                    exp: "Bentuk biasa + と思います digunakan untuk menyatakan pendapat pribadi."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「毎日の <u>経済</u> ニュースを 見ます。」",
+                    options: ["けいざい", "けいさい", "きょうざい", "げいざい"],
+                    ans: 0,
+                    exp: "経済 dibaca けいざい (keizai) yang berarti ekonomi."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "環境問題に（　　）みんなと 話し合いました。",
+                    options: ["ついて", "よって", "とって", "むかって"],
+                    ans: 0,
+                    exp: "～について berarti 'mengenai / tentang ~'."
+                }
+            ]
+        },
+        {
+            id: 17,
+            titleJp: "第17課：地域のイベント",
+            titleId: "Acara Komunitas Lokal (Pertukaran budaya & sukarela)",
+            questions: [
+                {
+                    cat: "Kosakata",
+                    q: "地域の（　　）イベントで、国の 料理を 紹介しました。",
+                    options: ["国際交流", "安全運転", "健康診断", "ゴミ収集"],
+                    ans: 0,
+                    exp: "国際交流 (こくさいこうりゅう) berarti pertukaran budaya internasional."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "ポスターを（　　）ので、たくさんの 人が 来て くれました。",
+                    options: ["貼った", "貼る", "貼って", "貼らない"],
+                    ans: 0,
+                    exp: "Bentuk biasa + ので menyatakan alasan/sebab (Karena sudah menempelkan poster, banyak orang datang)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "近所の 人と（　　）を 交わすと、気持ちがいいです。",
+                    options: ["あいさつ", "やくそく", "けんか", "そうだん"],
+                    ans: 0,
+                    exp: "あいさつを交わす berarti saling bertukar salam / menyapa."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「<u>地域</u>の 活動に 協力します。」",
+                    options: ["ちいき", "ちえき", "じいき", "ちいぎ"],
+                    ans: 0,
+                    exp: "地域 dibaca ちいき (chiiki) yang berarti wilayah / komunitas lokal."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "作り方を（　　）ながら、一緒に 料理を しましょう。",
+                    options: ["説明し", "説明する", "説明して", "説明した"],
+                    ans: 0,
+                    exp: "Bentuk-ます (tanpa ます) + ながら berarti 'sambil melakukan ~'."
+                }
+            ]
+        },
+        {
+            id: 18,
+            titleJp: "第18課：これまでのこと、これからのこと",
+            titleId: "Masa Lalu & Masa Depan (Refleksi & target)",
+            questions: [
+                {
+                    cat: "Tata Bahasa",
+                    q: "日本に 来て、日本の 文化が よく（　　）ように なりました。",
+                    options: ["わかる", "わかり", "わかって", "わかった"],
+                    ans: 0,
+                    exp: "Bentuk kamus + ようになりました menyatakan perubahan kemampuan/keadaan (Menjadi paham budaya Jepang)."
+                },
+                {
+                    cat: "Tata Bahasa",
+                    q: "もっと 日本語が 上手に（　　）ために、毎日 勉強します。",
+                    options: ["なる", "なり", "なって", "なった"],
+                    ans: 0,
+                    exp: "Bentuk kamus + ために menyatakan tujuan (Demi menjadi lebih mahir berbahasa Jepang)."
+                },
+                {
+                    cat: "Kosakata",
+                    q: "日本での 生活で、たくさんの いい（　　）が できました。",
+                    options: ["おもいで", "しっぱい", "しんぱい", "おねがい"],
+                    ans: 0,
+                    exp: "おもいで (思い出) berarti kenangan indah."
+                },
+                {
+                    cat: "Kanji",
+                    q: "Cara baca Kanji: 「これからも <u>努力</u>を 続けます。」",
+                    options: ["どりょく", "とりょく", "どうりょく", "ぬりょく"],
+                    ans: 0,
+                    exp: "努力 dibaca どりょく (doryoku) yang berarti usaha keras."
+                },
+                {
+                    cat: "Ungkapan",
+                    q: "Ucapan terima kasih atas bantuan selama ini kepada orang-orang di sekitar:",
+                    options: ["いろいろお世話になりました", "お元気でいらっしゃいますか", "お邪魔しました", "ごちそうさまでした"],
+                    ans: 0,
+                    exp: "いろいろお世話になりました berarti 'Terima kasih banyak atas segala bantuan Anda selama ini'."
+                }
+            ]
+        }
+    ];
+
+    // State Aplikasi
+    let currentChapter = null;
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let isAnswered = [];
+
+    // Elemen DOM
+    const menuView = document.getElementById('menu-view');
+    const quizView = document.getElementById('quiz-view');
+    const resultView = document.getElementById('result-view');
+    const chapterGrid = document.getElementById('chapter-grid');
+
+    // Render Menu Utama (Daftar Bab 1-18)
+    function renderChapterMenu() {
+        chapterGrid.innerHTML = '';
+        chaptersData.forEach(chap => {
+            const card = document.createElement('button');
+            card.className = 'chapter-card';
+            card.onclick = () => startChapter(chap.id);
+            card.innerHTML = `
+                <div>
+                    <span class="chapter-badge">Bab ${chap.id}</span>
+                    <div class="chapter-title-jp">${chap.titleJp}</div>
+                    <div class="chapter-title-id">${chap.titleId}</div>
+                </div>
+            `;
+            chapterGrid.appendChild(card);
+        });
+    }
+
+    // Navigasi Instan Antar View
+    function switchView(viewElement) {
+        [menuView, quizView, resultView].forEach(v => v.classList.remove('active'));
+        viewElement.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showMenu() {
+        switchView(menuView);
+    }
+
+    // Memulai Latihan Bab
+    function startChapter(chapterId) {
+        currentChapter = chaptersData.find(c => c.id === chapterId);
+        currentQuestionIndex = 0;
+        userAnswers = new Array(currentChapter.questions.length).fill(null);
+        isAnswered = new Array(currentChapter.questions.length).fill(false);
+
+        document.getElementById('quiz-chapter-title').textContent = `Bab ${currentChapter.id}: ${currentChapter.titleJp}`;
+        switchView(quizView);
+        renderQuestion();
+    }
+
+    function retryChapter() {
+        if (currentChapter) {
+            startChapter(currentChapter.id);
+        }
+    }
+
+    // Menampilkan Soal
+    function renderQuestion() {
+        const qData = currentChapter.questions[currentQuestionIndex];
+        const total = currentChapter.questions.length;
+
+        document.getElementById('quiz-progress').textContent = `Soal ${currentQuestionIndex + 1} / ${total}`;
+        document.getElementById('question-category').textContent = qData.cat;
+        document.getElementById('question-text').innerText = qData.q;
+
+        const optionsList = document.getElementById('options-list');
+        optionsList.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        qData.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn jp-text';
+            btn.innerHTML = `
+                <span class="option-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+            `;
+
+            if (isAnswered[currentQuestionIndex]) {
+                btn.disabled = true;
+                if (idx === qData.ans) {
+                    btn.classList.add('correct');
+                } else if (idx === userAnswers[currentQuestionIndex]) {
+                    btn.classList.add('wrong');
+                }
+            } else {
+                btn.onclick = () => selectAnswer(idx);
+            }
+
+            optionsList.appendChild(btn);
+        });
+
+        // Penjelasan
+        const expBox = document.getElementById('explanation-box');
+        if (isAnswered[currentQuestionIndex]) {
+            expBox.innerHTML = `<strong>Pembahasan:</strong> ${qData.exp}`;
+            expBox.classList.add('visible');
+        } else {
+            expBox.classList.remove('visible');
+        }
+
+        // Tombol Navigasi
+        document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+        const btnNext = document.getElementById('btn-next');
+        btnNext.disabled = !isAnswered[currentQuestionIndex];
+        btnNext.textContent = (currentQuestionIndex === total - 1) ? 'Lihat Hasil →' : 'Selanjutnya →';
+    }
+
+    // Memilih Jawaban
+    function selectAnswer(selectedIndex) {
+        if (isAnswered[currentQuestionIndex]) return;
+
+        userAnswers[currentQuestionIndex] = selectedIndex;
+        isAnswered[currentQuestionIndex] = true;
+        renderQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        if (currentQuestionIndex < currentChapter.questions.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    // Menampilkan Hasil & Review
+    function showResults() {
+        const total = currentChapter.questions.length;
+        let correctCount = 0;
+
+        currentChapter.questions.forEach((q, idx) => {
+            if (userAnswers[idx] === q.ans) {
+                correctCount++;
+            }
+        });
+
+        const score = Math.round((correctCount / total) * 100);
+        document.getElementById('score-value').textContent = score;
+        document.getElementById('result-title').textContent = `Hasil Latihan Bab ${currentChapter.id}`;
+        document.getElementById('result-summary').textContent = `Anda menjawab benar ${correctCount} dari ${total} soal.`;
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        currentChapter.questions.forEach((q, idx) => {
+            const isCorrect = userAnswers[idx] === q.ans;
+            const item = document.createElement('div');
+            item.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            item.innerHTML = `
+                <span class="review-status ${isCorrect ? 'correct' : 'wrong'}">
+                    Soal ${idx + 1}: ${isCorrect ? 'Benar ✓' : 'Salah ✗'}
+                </span>
+                <p class="jp-text" style="font-weight: 600; margin-bottom: 0.5rem; white-space: pre-line;">${q.q}</p>
+                <p style="font-size: 0.9rem; margin-bottom: 0.25rem;">
+                    <strong>Jawaban Anda:</strong> <span class="jp-text">${q.options[userAnswers[idx]]}</span>
+                </p>
+                ${!isCorrect ? `<p style="font-size: 0.9rem; color: var(--pastel-green-text); margin-bottom: 0.25rem;"><strong>Jawaban Benar:</strong> <span class="jp-text">${q.options[q.ans]}</span></p>` : ''}
+                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                    <strong>Penjelasan:</strong> ${q.exp}
+                </p>
+            `;
+            reviewList.appendChild(item);
+        });
+
+        switchView(resultView);
+    }
+
+    // Inisialisasi
+    renderChapterMenu();
+</script>
+</body>
+</html>
